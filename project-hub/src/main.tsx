@@ -3,11 +3,15 @@ import "./index.css";
 import App from "./App.tsx";
 import { BrowserRouter } from "react-router-dom";
 import { ProjectProvider } from "./context/ProjectContext";
+import { TaskProvider } from "./context/TaskContext";
 
 createRoot(document.getElementById("root")!).render(
+  
   <ProjectProvider>
+    <TaskProvider>
     <BrowserRouter>
       <App />
     </BrowserRouter>
+    </TaskProvider>
   </ProjectProvider>,
 );

@@ -2,8 +2,12 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrig
 import React, { useState } from "react";
 import KanbanCard from "@/components/Kanban/KanbanCard";
 import KanbanColumn from "@/components/Kanban/KanbanColumn";
+import { DndContext } from "@dnd-kit/core";
+import { useContext } from "react";
+import { TaskContext } from "@/context/TaskContext";
 
 const Kanban=()=>{
+    const { tasks } = useContext(TaskContext);
     return(
         <div className="p-4">
         <h1>Kanban</h1>
@@ -55,8 +59,9 @@ const Kanban=()=>{
             </Select>
         </div>
         <div className="m-grey border-2">
-
-            <KanbanColumn task={[]} />
+<DndContext>
+            <KanbanColumn task={tasks} />
+</DndContext>
 
         </div>
         </div>  

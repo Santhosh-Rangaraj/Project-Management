@@ -22,6 +22,7 @@ import { DialogClose } from "../ui/dialog";
 import { useState } from "react";
 
 
+
 const CreateTask = ({onCreate, onUpdate, editData }:{onCreate: (task: any) => void,onUpdate:(task:any)=>void,editData:any}) => {
 
     const [taskData, setTaskData] =useState({
@@ -34,7 +35,6 @@ const CreateTask = ({onCreate, onUpdate, editData }:{onCreate: (task: any) => vo
         assignedTo: "",
         dueDate: undefined as Date | undefined,
     }); 
-    console.log('taskData: ', taskData);   
 
     useEffect(() => {
         if (editData) {

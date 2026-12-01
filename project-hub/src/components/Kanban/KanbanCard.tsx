@@ -10,11 +10,18 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useDraggable } from "@dnd-kit/core";
+
+
 
 const KanbanCard = ({ task }: { task: any }) => {
+  const { attributes, listeners, setNodeRef, transform } = useDraggable({
+    id: task.id,
+  });
+
   return (
     <>
-      <Card className="w-full border-1">
+      <Card className="w-full border-1" ref={setNodeRef} {...attributes} {...listeners}>
         <CardHeader>
           <Badge variant="secondary" className="mb-2 text-sm ">
             Badge

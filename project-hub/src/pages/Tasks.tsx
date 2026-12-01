@@ -10,10 +10,13 @@ import {
 import TaskList from "@/components/Task/TaskList";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import CreateTask from "@/components/Task/CreateTask";
-import { useState,useEffect } from "react";
+import { useState,useEffect,useContext } from "react";
+import { TaskContext } from "@/context/TaskContext";
 
 const Tasks=()=>{
-    const [taskData, setTaskData] = useState([]);
+    const { tasks, setTasks } = useContext(TaskContext);
+    console.log('tasks: ', tasks);
+    // const [taskData, setTaskData] = useState([]);
     const [editData, setEditData] = useState<any | null>(null);
     const [dialogOpen, setDialogOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
@@ -22,7 +25,9 @@ const Tasks=()=>{
     const [filterProject, setFilterProject] = useState("all");
 
     const handleCreateTask = (newTask:any) => {
-        setTaskData((prevTasks) => [...prevTasks, newTask]);
+        console.log('newTask: ', newTask);
+        setTasks((prevTasks) => [...prevTasks, newTask]);
+        setDialogOpen(false)
     }
 
     const handleEditTask = (updatedTask:any) => {
@@ -30,7 +35,7 @@ const Tasks=()=>{
         setDialogOpen(true);
       }
       const handleUpdate = (updatedTask:any) => {
-        setTaskData((prevTasks:any) =>
+        setTasks((prevTasks:any) =>
           prevTasks.map((task:any) =>   
             task.id === updatedTask.id ? updatedTask : task
             )
@@ -39,7 +44,7 @@ const Tasks=()=>{
         setDialogOpen(false);
       }
 
-      const  DerivedTaskData=taskData.filter((task:any) => {
+      const  DerivedTaskData=tasks.filter((task:any) => {
         const matchesSearchTerm = task.title.toLowerCase().includes(searchTerm.toLowerCase());
         const matchesFilterStatus = filterStatus === "all" || task.status === filterStatus;
         const matchesFilterPriority = filterPriority === "all" || task.priority === filterPriority;
