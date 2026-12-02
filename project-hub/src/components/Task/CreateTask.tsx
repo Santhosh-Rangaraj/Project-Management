@@ -35,7 +35,7 @@ const CreateTask = ({onCreate, onUpdate, editData }:{onCreate: (task: any) => vo
         assignedTo: "",
         dueDate: undefined as Date | undefined,
     }); 
-
+console.log('taskData: ', taskData);
     useEffect(() => {
         if (editData) {
             setTaskData({
@@ -76,6 +76,7 @@ const CreateTask = ({onCreate, onUpdate, editData }:{onCreate: (task: any) => vo
         dueDate: taskData.dueDate.toLocaleDateString('en-IN') || "",
         id: editData.id,
     };
+    console.log('editedTask: ', editedTask);
     onUpdate(editedTask);
 }
  else if (!editData) {

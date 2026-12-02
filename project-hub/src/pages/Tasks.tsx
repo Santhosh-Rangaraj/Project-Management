@@ -25,7 +25,6 @@ const Tasks=()=>{
     const [filterProject, setFilterProject] = useState("all");
 
     const handleCreateTask = (newTask:any) => {
-        console.log('newTask: ', newTask);
         setTasks((prevTasks) => [...prevTasks, newTask]);
         setDialogOpen(false)
     }
@@ -35,6 +34,7 @@ const Tasks=()=>{
         setDialogOpen(true);
       }
       const handleUpdate = (updatedTask:any) => {
+        console.log('updatedTask: ', updatedTask);
         setTasks((prevTasks:any) =>
           prevTasks.map((task:any) =>   
             task.id === updatedTask.id ? updatedTask : task
