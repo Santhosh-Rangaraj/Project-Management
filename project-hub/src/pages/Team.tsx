@@ -1,16 +1,37 @@
-import React from 'react';
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { useState } from "react";
 import{ Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import CreateTeam from '@/components/Team/CreateTeam';
+import TeamList from '@/components/Team/TeamList';
+import {useContext} from "react";
+import { TeamContext } from "@/context/TeamContext";
 
 const Team=()=>{
 
+    const { team,setTeam } = useContext(TeamContext);
     const [dialogOpen, setDialogOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
     const [filterStatus, setFilterStatus] = useState("all");
     const [filterPriority, setFilterPriority] = useState("all");
     const [filterProject, setFilterProject] = useState("all");
+    const [editData, setEditData] = useState<any | null>(null);
+
+    const handleEdit = (updatedTask:any) => {
+        setEditData(updatedTask);
+        setDialogOpen(true);
+      }
+
+      const handleUpdate = (updatedTask:any) => {
+        console.log('updatedTask: ', updatedTask);
+        setTeam((prevTasks:any) =>
+          prevTasks.map((task:any) =>   
+            task.id === updatedTask.id ? updatedTask : task
+            )
+        );
+
+        setEditData(null);
+        setDialogOpen(false);
+      }
 
 
     return(
@@ -28,8 +49,8 @@ const Team=()=>{
                             Create Member
                         </button>
                     </DialogTrigger>
-                    <DialogContent>
-                        <CreateTeam />
+                    <DialogContent className="sm:max-w-2xl">
+                        <CreateTeam  editTeam={editData} onUpdate={handleUpdate} />
                     </DialogContent>
                 </Dialog>
             </div>
@@ -79,6 +100,7 @@ const Team=()=>{
                 </SelectContent>
             </Select>
         </div>
+        <TeamList teamData={team} onEdit={handleEdit} />
         </div>
     )
 }
