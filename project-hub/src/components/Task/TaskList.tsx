@@ -11,11 +11,11 @@ const tableHeaders = [
 ];
 
 
-const TaskList = ({taskData,onEdited} : { taskData: any[];onEdited: (task: any) => void }) => {
+const TaskList = ({taskData,onEdited,onDeleted} : { taskData: any[];onEdited: (task: any) => void; onDeleted: (task: any) => void }) => {
    
     return (
         <div>
-            <ResponsiveTable tableHeaders={tableHeaders} data={taskData.length>0 ? taskData : []} onEdited={onEdited} />
+            <ResponsiveTable tableHeaders={tableHeaders} data={taskData.length>0 ? taskData : []} onDeleted={onDeleted} onEdited={onEdited} />
         </div>
     );
 }

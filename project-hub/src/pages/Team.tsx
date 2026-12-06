@@ -20,6 +20,9 @@ const Team=()=>{
         setEditData(updatedTask);
         setDialogOpen(true);
       }
+      const handleDeleteTeam = (taskId:any) => {
+        setTeam((prevTasks) => prevTasks.filter((task:any) => task.id !== taskId));
+      }
 
       const handleUpdate = (updatedTask:any) => {
         console.log('updatedTask: ', updatedTask);
@@ -100,7 +103,7 @@ const Team=()=>{
                 </SelectContent>
             </Select>
         </div>
-        <TeamList teamData={team} onEdit={handleEdit} />
+        <TeamList teamData={team} onEdit={handleEdit} onDelete={handleDeleteTeam} />
         </div>
     )
 }

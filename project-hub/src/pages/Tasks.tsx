@@ -33,6 +33,10 @@ const Tasks=()=>{
         setEditData(updatedTask);
         setDialogOpen(true);
       }
+      const handleDeleteTask = (taskId:any) => {
+        setTasks((prevTasks) => prevTasks.filter((task:any) => task.id !== taskId));
+      }
+      
       const handleUpdate = (updatedTask:any) => {
         console.log('updatedTask: ', updatedTask);
         setTasks((prevTasks:any) =>
@@ -119,7 +123,7 @@ const Tasks=()=>{
             </Select>
         </div>
         <div className="mt-6">
-        <TaskList taskData={DerivedTaskData} onEdited={handleEditTask} />
+        <TaskList taskData={DerivedTaskData} onEdited={handleEditTask} onDeleted={handleDeleteTask} />
         </div>
         </div>
     )
