@@ -20,6 +20,7 @@ import {
 import { CalendarIcon } from "lucide-react";
 import { DialogClose } from "../ui/dialog";
 import { useState } from "react";
+import {ActivityContext} from "@/context/ActivityContext";
 
 
 const CreateTask = ({onCreate, onUpdate, editData }:{onCreate: (task: any) => void,onUpdate:(task:any)=>void,editData:any}) => {
@@ -34,6 +35,9 @@ const CreateTask = ({onCreate, onUpdate, editData }:{onCreate: (task: any) => vo
         assignedTo: "",
         dueDate: undefined as Date | undefined,
     }); 
+
+    const { logActivities } = React.useContext(ActivityContext);
+
     useEffect(() => {
         if (editData) {
             setTaskData({
@@ -74,7 +78,6 @@ const CreateTask = ({onCreate, onUpdate, editData }:{onCreate: (task: any) => vo
         dueDate: taskData.dueDate.toLocaleDateString('en-IN') || "",
         id: editData.id,
     };
-    console.log('editedTask: ', editedTask);
     onUpdate(editedTask);
 }
  else if (!editData) {
@@ -89,6 +92,12 @@ const CreateTask = ({onCreate, onUpdate, editData }:{onCreate: (task: any) => vo
                 dueDate: taskData.dueDate?.toLocaleDateString('en-IN') || "",
         }
         onCreate(newTask);
+        logActivities({
+            action: "Created",
+            category: "task",
+            target: newTask.title,
+            actor: "User",
+        });
     }
 
     }

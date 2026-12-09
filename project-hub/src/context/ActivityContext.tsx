@@ -17,9 +17,16 @@ export const ActivityProvider = ({
   children: React.ReactNode;
 }) => {
   const [activities, setActivities] = useState<ActivityItem[]>([]);
-
+  const logActivities = (newActivity: NewActivityInput) => {
+    const activityWithId: ActivityItem = {
+      ...newActivity,
+      id: crypto.randomUUID(),
+      createdAt: new Date().toISOString(),
+    };
+    setActivities((prevActivities) => [...prevActivities, activityWithId]);
+  }
   return (
-    <ActivityContext.Provider value={{ activities, setActivities }}>
+    <ActivityContext.Provider value={{ activities, logActivities }}>
       {children}
     </ActivityContext.Provider>
   );

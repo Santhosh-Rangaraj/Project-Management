@@ -12,10 +12,12 @@ import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import CreateTask from "@/components/Task/CreateTask";
 import { useState,useEffect,useContext } from "react";
 import { TaskContext } from "@/context/TaskContext";
+import {ActivityContext} from "@/context/ActivityContext";
 
 const Tasks=()=>{
     const { tasks, setTasks } = useContext(TaskContext);
-    console.log('tasks: ', tasks);
+    const { activities, setActivities } = useContext(ActivityContext);
+    // console.log('tasks: ', tasks);
     // const [taskData, setTaskData] = useState([]);
     const [editData, setEditData] = useState<any | null>(null);
     const [dialogOpen, setDialogOpen] = useState(false);
@@ -27,6 +29,7 @@ const Tasks=()=>{
     const handleCreateTask = (newTask:any) => {
         setTasks((prevTasks) => [...prevTasks, newTask]);
         setDialogOpen(false)
+        setActivities((prevActivities) => [...prevActivities, { ...newTask, id:crypto.randomUUID(), createdAt: new Date().toISOString(), }]);
     }
 
     const handleEditTask = (updatedTask:any) => {
@@ -35,6 +38,7 @@ const Tasks=()=>{
       }
       const handleDeleteTask = (taskId:any) => {
         setTasks((prevTasks) => prevTasks.filter((task:any) => task.id !== taskId));
+        setActivities((prevActivities) => prevActivities.filter((activity:any) => activity.id !== taskId));
       }
       
       const handleUpdate = (updatedTask:any) => {

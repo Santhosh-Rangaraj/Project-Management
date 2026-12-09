@@ -5,6 +5,7 @@ import CreateTeam from '@/components/Team/CreateTeam';
 import TeamList from '@/components/Team/TeamList';
 import {useContext} from "react";
 import { TeamContext } from "@/context/TeamContext";
+import{ActivityContext} from "@/context/ActivityContext";
 
 const Team=()=>{
 
@@ -16,12 +17,20 @@ const Team=()=>{
     const [filterProject, setFilterProject] = useState("all");
     const [editData, setEditData] = useState<any | null>(null);
 
+    const { logActivities } = useContext(ActivityContext);
+
     const handleEdit = (updatedTask:any) => {
         setEditData(updatedTask);
         setDialogOpen(true);
       }
       const handleDeleteTeam = (taskId:any) => {
         setTeam((prevTasks) => prevTasks.filter((task:any) => task.id !== taskId));
+        logActivities({
+          category: "team",
+          action: "deleted",
+          target: taskId,
+          actor: "User",
+        });
       }
 
       const handleUpdate = (updatedTask:any) => {
@@ -60,7 +69,7 @@ const Team=()=>{
             </div>
               <div className="flex justify-between items-center mt-4 ">
             <input type="text" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search tasks..." className="border-2 rounded p-2" />
-            <Select value={filterStatus} onValueChange={(value) => setFilterStatus(value)} className="ml-4">
+            <Select value={filterStatus} onValueChange={(value) => setFilterStatus(value)}>
                 <SelectTrigger className="w-64 h-12 p-5 rounded-lg border-2">
                     <SelectValue placeholder="Filter by status" />
                 </SelectTrigger>
