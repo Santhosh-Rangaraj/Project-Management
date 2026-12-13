@@ -13,10 +13,15 @@ import CreateTask from "@/components/Task/CreateTask";
 import { useState,useEffect,useContext } from "react";
 import { TaskContext } from "@/context/TaskContext";
 import {ActivityContext} from "@/context/ActivityContext";
+import {useLocation} from "react-router-dom";
 
 const Tasks=()=>{
+const location = useLocation();
+console.log('location: ', location);
+
     const { tasks, setTasks } = useContext(TaskContext);
-    const { activities, setActivities } = useContext(ActivityContext);
+    const { activities, logActivities } = useContext(ActivityContext);
+    console.log('activities: ', activities);
     // console.log('tasks: ', tasks);
     // const [taskData, setTaskData] = useState([]);
     const [editData, setEditData] = useState<any | null>(null);
@@ -29,7 +34,6 @@ const Tasks=()=>{
     const handleCreateTask = (newTask:any) => {
         setTasks((prevTasks) => [...prevTasks, newTask]);
         setDialogOpen(false)
-        setActivities((prevActivities) => [...prevActivities, { ...newTask, id:crypto.randomUUID(), createdAt: new Date().toISOString(), }]);
     }
 
     const handleEditTask = (updatedTask:any) => {
@@ -38,7 +42,13 @@ const Tasks=()=>{
       }
       const handleDeleteTask = (taskId:any) => {
         setTasks((prevTasks) => prevTasks.filter((task:any) => task.id !== taskId));
-        setActivities((prevActivities) => prevActivities.filter((activity:any) => activity.id !== taskId));
+        logActivities({
+          category: "task",
+          action: "deleted",
+          target: taskId,
+          actor: "User",
+
+        });
       }
       
       const handleUpdate = (updatedTask:any) => {
@@ -50,6 +60,12 @@ const Tasks=()=>{
         );
         setEditData(null);
         setDialogOpen(false);
+        logActivities({
+          category: "task",
+          action: "updated",
+          target: updatedTask.name,
+          actor: "User"
+        });
       }
 
       const  DerivedTaskData=tasks.filter((task:any) => {
@@ -83,7 +99,7 @@ const Tasks=()=>{
         </div>
         <div className="flex justify-between items-center mt-4 ">
             <input type="text" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search tasks..." className="border-2 rounded p-2" />
-            <Select value={filterStatus} onValueChange={(value) => setFilterStatus(value)} className="ml-4">
+            <Select value={filterStatus} onValueChange={(value) => setFilterStatus(value)}>
                 <SelectTrigger className="w-64 h-12 p-5 rounded-lg border-2">
                     <SelectValue placeholder="Filter by status" />
                 </SelectTrigger>
@@ -98,7 +114,7 @@ const Tasks=()=>{
                     </SelectGroup>
                 </SelectContent>
             </Select>
-            <Select value={filterPriority} onValueChange={(value) => setFilterPriority(value)} className="ml-4">
+            <Select value={filterPriority} onValueChange={(value) => setFilterPriority(value)} >
                 <SelectTrigger className="w-64 h-12 p-5 rounded-lg border-2">
                     <SelectValue placeholder="Filter by Priority" />
                 </SelectTrigger>
@@ -112,7 +128,7 @@ const Tasks=()=>{
                     </SelectGroup>
                 </SelectContent>
             </Select>
-            <Select value={filterProject} onValueChange={(value) => setFilterProject(value)} className="ml-4">
+            <Select value={filterProject} onValueChange={(value) => setFilterProject(value)} >
                 <SelectTrigger className="w-64 h-12 p-5 rounded-lg border-2">
                     <SelectValue placeholder="Filter by Project" />
                 </SelectTrigger>

@@ -17,6 +17,7 @@ import {
 import { Members } from "@/components/Projects/CreateProject";
 import { useContext } from "react";
 import { ProjectContext } from "@/context/ProjectContext";
+import { ActivityContext } from "@/context/ActivityContext";
 
 type ProjectContextType = {
   projects: Project[];
@@ -32,12 +33,19 @@ const ProjectsPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [filterStatus, setFilterStatus] = useState<string | null>(null);
   const [filterMember, setFilterMember] = useState<string | null>(null);
+  const { logActivities } = useContext(ActivityContext);
 
   //member list
   const members = Members;
 
   const handleProjectDelete = (id: string) => {
     setProjects(projects.filter((project) => project.id !== id));
+    logActivities({
+      category: "project",
+      action: "deleted",
+      target: id,
+      actor: "User",
+    });
   };
 
   const handleEditData = (project: Project) => {
@@ -117,6 +125,12 @@ const ProjectsPage = () => {
             <CreateProject
               onProjectCreated={(newProject) => {
                 setProjects([...projects, newProject]);
+                logActivities({
+                  category: "project",
+                  action: "created",
+                  target: newProject.name,
+                  actor: "User",
+                });
               }}
               onProjectedit={(updatedProject) => {
                 setProjects((prevProjects) =>

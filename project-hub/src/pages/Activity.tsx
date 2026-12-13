@@ -2,13 +2,43 @@ import React from "react";
 import {useState,useContext} from "react";
 import {ActivityContext} from "@/context/ActivityContext";
 import{ Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
-import ReusableTable from "../components/common/Reuseable_Table";
 import {Input} from "@/components/ui/input";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+
+
+const cardTitle= ['Today', 'Yesterday', 'Older'];
 
 
 const Activity=()=>{
     const { activities } = useContext(ActivityContext);
-    console.log('activities: ', activities);
+
+    const currentDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'numeric', day: 'numeric' });
+
+    const Today = activities.filter((activity:any) => activity.createdAt === currentDate);
+    const Yesterday = activities.filter((activity:any) => {
+        const yesterdayDate = new Date();
+        yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+        const formattedYesterday = yesterdayDate.toLocaleDateString('en-US', { year: 'numeric', month: 'numeric', day: 'numeric' });
+        return activity.createdAt === formattedYesterday;
+    });
+
+    const Older = activities.filter((activity:any) => {
+        const yesterdayDate = new Date();
+        yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+        const formattedYesterday = yesterdayDate.toLocaleDateString('en-US', { year: 'numeric', month: 'numeric', day: 'numeric' });
+        const activityDate = new Date(activity.createdAt);
+        return activityDate < new Date(formattedYesterday);
+    });
+
+
 
 
     return(
@@ -35,13 +65,22 @@ const Activity=()=>{
             </Select>
         </div>
         <div>
-        <ReusableTable data={activities} tableHeaders={[
-            { key: "category", label: "Category" },
-            { key: "action", label: "Action" },
-        ]}
-        onEdited={(item)=>console.log('Edited: ', item)}
-        onDeleted={(id)=>console.log('Deleted: ', id)} 
-        />
+            { cardTitle.map((title)=>(
+            <Card className="mb-4" key={title}>
+                <CardHeader>
+                    <CardTitle>{title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <div className="flex justify-between items-center">
+                    <p>{title === 'Today' ? Today.length : title === 'Yesterday' ? Yesterday.length : Older.length} activities</p>
+                      <Badge variant="secondary" className="px-2 py-2 mb-2 text-sm font-semibold">
+          hello
+          </Badge>
+                    <p>{new Date(new Date().toLocaleDateString()).getTime()}</p>
+                    </div>
+                </CardContent>
+            </Card>
+))}
         </div>
       </div>
       </>

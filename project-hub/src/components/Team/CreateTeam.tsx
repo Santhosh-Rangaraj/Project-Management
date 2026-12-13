@@ -4,10 +4,12 @@ import {TeamContext} from "@/context/TeamContext";
 import { useContext } from 'react';
 import { useForm } from "react-hook-form"
 import { useEffect } from 'react';
-
+import {ActivityContext} from "@/context/ActivityContext";
 
 
 const createTeam=({onUpdate,editTeam}:{editTeam?: any,onUpdate: (data: any) => void})=>{
+  const { logActivities } = useContext(ActivityContext);
+
     const {team, setTeam}=useContext(TeamContext);
     const {
     register,
@@ -55,8 +57,14 @@ useEffect(() => {
       department: data.department,
       location: data.location,
     };
-    console.log(newMember);
     setTeam((prevTeam: any) => [...prevTeam, newMember]);
+    logActivities({
+      category: "team",
+      action: "created",
+      target: newMember.name,
+      actor: "User",
+    });
+    onUpdate(newMember);
     reset();
   }
 }

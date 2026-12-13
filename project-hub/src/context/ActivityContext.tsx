@@ -4,11 +4,11 @@ import type { ActivityItem } from "../types/activity";
 
 type NewActivityInput = Omit<ActivityItem, "id" | "createdAt">;
 
-const defaultSetActivities: Dispatch<SetStateAction<NewActivityInput[]>> = () => {};
+const defaultLogActivities = (_newActivity: NewActivityInput) => {};
 
 export const ActivityContext = createContext({
   activities: [] as ActivityItem[],
-  setActivities: defaultSetActivities,
+  logActivities: defaultLogActivities,
 });
 
 export const ActivityProvider = ({
@@ -21,10 +21,10 @@ export const ActivityProvider = ({
     const activityWithId: ActivityItem = {
       ...newActivity,
       id: crypto.randomUUID(),
-      createdAt: new Date().toISOString(),
+      createdAt: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'numeric', day: 'numeric' }),
     };
     setActivities((prevActivities) => [...prevActivities, activityWithId]);
-  }
+  };
   return (
     <ActivityContext.Provider value={{ activities, logActivities }}>
       {children}

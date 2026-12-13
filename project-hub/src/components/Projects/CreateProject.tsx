@@ -22,6 +22,7 @@ import { CalendarIcon } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { DialogClose } from "@/components/ui/dialog";
 import type { Project } from "@/types/project";
+import { useContext } from "react";
 
 const Status = ["Planning", "Active", "Completed", "On Hold", "Archived"];
 
